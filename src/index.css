@@ -1,0 +1,941 @@
+/* === ОБЩИЕ СТИЛИ === */
+html, body {
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0b0c10;
+  color: #fff;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(33, 31, 54, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Когда страница проскроллена */
+.navbar.scrolled {
+  background: #211f36; /* фиолетовый фон */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* === HERO (фон с GIF / видео) === */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-video {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* === NAVBAR === */
+.site-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.brand-logo {
+  width: 70px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.05);
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #6ea8fe;
+}
+
+/* === ФЛАГИ === */
+.flag {
+  width: 36px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.25s ease; box-shadow: 0.25 ease;
+  border: 1px solid rgba(255, 255, 255, 0.25 );
+  background-color: #ffffff;
+  display: block;
+}
+
+.flag:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* === ЯЗЫКОВОЕ МЕНЮ === */
+.lang-container {
+  position: relative;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  background: rgba(20, 20, 30, 0.65);
+  padding: 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.lang-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lang-menu .flag {
+  width: 36px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang-menu .flag:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* === АДАПТИВ === */
+@media (max-width: 768px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .site-navbar {
+    padding: 16px 24px;
+  }
+
+  .brand-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+    transform: scale(2);
+    transform-origin: left center;
+  }
+}
+/* === ABOUT SECTION === */
+.about {
+  position: relative;
+  background-color: #211f36;
+  overflow: hidden;
+  padding: 120px 0;
+}
+
+/* Подсветки по бокам */
+.about::before,
+.about::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 300px;
+  height: 300px;
+  filter: blur(150px);
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.about::before {
+  left: -100px;
+  bottom: 0;
+  top: auto;
+  background: #18b2de;
+}
+
+.about::after {
+  right: -100px;
+  top: 0;
+  bottom: auto;
+  background: #fb37ff;
+}
+
+/* Контейнер */
+.about-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 85%;
+  max-width: 1300px;
+  margin: 0 auto;
+
+  /* fill */
+  background: #211f36;
+  border-radius: 15px;
+
+  /* Gradient stroke */
+  border: 3px solid transparent;
+  background-image:
+    linear-gradient(#211f36, #211f36),
+    linear-gradient(90deg, #fb37ff 0%, #9b6fee 35%, #7b7fea 62%, #18b2de 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  /* Neon effekt  */
+  box-shadow: 
+    0 0 8px rgba(123, 127, 234, 0.12),
+    0 0 15px rgba(123, 127, 234, 0.08),
+    0 0 30px rgba(123, 127, 234, 0.05);
+
+  /* İç boşluq */
+  padding: 60px 80px;
+  gap: 80px;
+}
+
+/* Текст слева */
+.about-content {
+  flex: 1;
+  color: #ffffff;
+  text-align: left;
+}
+
+/* Видео справа */
+.about-video {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-video img {
+  width: 400px;
+  height: auto;
+  display: block;
+  border: none;
+  background: none;
+  background-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+/* === TARIFFS SECTION === */
+/* Базовый фон секции — сплошной темный */
+.tariffs-section {
+  position: relative;
+  background: #211f36;
+  padding: 100px 0;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* МЯГКОЕ СВЕЧЕНИЕ СНИЗУ */
+.tariffs-section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -33%;               /* немного ниже низа, чтобы тянуло вниз */
+  width: 150%;                /* шире секции — красивый разлив */
+  height: 35%;                /* высота области свечения */
+  background: radial-gradient(
+    ellipse at bottom, 
+    rgba(24,178,222,0.85) 0%,
+    rgba(24,178,222,0.55) 35%,
+    rgba(24,178,222,0.25) 60%,
+    rgba(24,178,222,0.00) 75%
+  );
+  filter: blur(40px);         /* мягкость края */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Контент поверх свечения (чтобы не перекрывалось) */
+.tariffs-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Заголовок */
+.tariffs-title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+/* Tabs */
+/* Tabs container */
+.tariff-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 60px;
+}
+
+.tab {
+  position: relative;
+  background: #211f36;
+  border-radius: 30px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  background:
+  linear-gradient(#211f36, #211f36) padding-box,   /* içi bərk tünd */
+  linear-gradient(135deg,
+    rgba(251,55,255,0.6) 0%,      /* çəhrayı, az şəffaf */
+    rgba(155,111,238,0.4) 35%,    /* bənövşəyi tünd */
+    rgba(123,127,234,0.3) 62%,    /* aralıq yumşaq */
+    rgba(24,178,222,0.6) 100%     /* mavi parlaq bitiş */
+  ) border-box;                   /* pastel gradient */
+  border: 2px solid transparent;
+
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 0 12px rgba(24, 178, 222, 0.1),
+              0 0 12px rgba(174, 16, 242, 0.1);
+}
+
+/* Hover — усиливаем свечение и делаем текст белым */
+.tab:hover {
+  color: #fff;
+  box-shadow:
+    0 0 8px rgba(24, 178, 222, 0.6),
+    0 0 16px rgba(174, 16, 242, 0.6);
+}
+
+/* Активная вкладка (яркий контур и текст) */
+.tab.active {
+  color: #fff;
+  box-shadow:
+    0 0 10px rgba(24, 178, 222, 0.8),
+    0 0 20px rgba(174, 16, 242, 0.8);
+}
+
+/* Контейнер карточек */
+.tariff-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Карточка тарифа */
+.tariff-card {
+  background: #211f36;
+  border-radius: 20px;
+  padding: 40px 20px;
+  width: 260px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.tariff-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 40px 20px;
+  width: 260px;
+  color: #fff;
+
+  /* Градиентная рамка без масок */
+  background:
+    linear-gradient(#211f36, #211f36) padding-box,            /* внутренний фон */
+    linear-gradient(135deg, #fb37ff 0%, #18b2de 100%) border-box; /* рамка */
+  border: 2px solid transparent;
+
+  /* Остальное оформление */
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  transition: transform .2s ease, box-shadow .25s ease;
+  text-align: center;
+}
+
+.tariff-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(251, 55, 255, .35), 0 0 26px rgba(24, 178, 222, .35);
+}
+
+.tariff-card h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.tariff-card p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #dcdcdc;
+}
+
+/* Кнопка */
+.tariff-card button {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 10px 40px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+/* Эффект при наведении */
+.tariff-card button:hover {
+  box-shadow: -4px -3px 4px rgba(24, 178, 222, 1),
+              3px 1.5px 2px rgba(174, 16, 242, 1);
+  transform: scale(1.03);
+}
+
+/* Эффект при клике */
+.tariff-card button:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px rgba(174, 16, 242, 0.8),
+              0 0 25px rgba(24, 178, 222, 0.8);
+}
+
+
+/* Карточка в Kampaniyalar (одна, крупнее) */
+.tariff-card.single {
+  width: 360px;
+  padding: 60px 20px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.tariff-card.single h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.tariff-card.single strong {
+  color: #fff;
+}
+
+/* Плавная смена вкладок */
+.tariff-content {
+  transition: opacity 0.4s ease;
+}
+
+/* === XIDMETLER SECTION === */
+/* === XİDMƏTLƏRİMİZ (услуги) === */
+
+/* Базовый фон секции — сплошной темный */
+.services-section {
+  position: relative;
+  background: #211f36;
+  padding: 100px 0 130px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Мягкое свечение снизу (как будто голубой тянется вверх) */
+.services-section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -30%;               /* чуть ниже нижней границы секции */
+  width: 150%;                /* шире секции — мягкий разлив */
+  height: 33%;                /* высота свечения */
+  background: radial-gradient(
+    ellipse at bottom,
+    rgba(24,178,222,0.85) 0%,
+    rgba(24,178,222,0.55) 35%,
+    rgba(24,178,222,0.25) 60%,
+    rgba(24,178,222,0.00) 75%
+  );
+  filter: blur(40px);         /* плавное свечение */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Контент поверх свечения */
+.services-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 60px;
+}
+
+.services-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  transition: all 0.5s ease;
+}
+
+.service-card {
+  background: #211f36;
+  border-radius: 20px;
+  padding: 60px 40px;
+  width: 220px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  border-style: solid;
+  border-width: 2px 2px 0 2px; /* убрана нижняя рамка */
+  border-color: transparent;
+  background:
+    linear-gradient(#211f36, #211f36) padding-box,
+    linear-gradient(135deg, #fb37ff, #18b2de) border-box;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(251, 55, 255, 0.4),
+              0 0 28px rgba(24, 178, 222, 0.4);
+}
+
+/* Arrow button */
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  right: 60px;
+  transform: translateY(-50%);
+  background: white;
+  color: #211f36;
+  border: none;
+  font-size: 34px;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(24, 178, 222, 0.7);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* 🔹 ВСТАВЬ СЮДА ↓ */
+.arrow-btn i {
+  position: relative;
+  top: 1px; /* стрелка идеально центрируется */
+}
+
+/* Положение стрелок */
+.arrow-btn.right {
+  right: 50px;
+}
+
+.arrow-btn.left {
+  left: 50px;
+}
+.arrow-btn:hover {
+  background: linear-gradient(135deg, #18b2de, #ae10f2);
+  color: white;
+}
+
+/* Join button */
+.join-btn {
+  margin-top: 60px;
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 36px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;     /* чтобы не растягивалась по ширине контейнера */
+  width: auto;               /* ширина под текст */
+  min-width: 240px;          /* если хочешь чуть шире — можешь поменять число */
+  text-align: center;
+  margin-left: auto;   
+  margin-right: auto;     /* чтобы текст был по центру */
+}
+
+.join-btn:hover {
+  box-shadow:
+    0 0 12px rgba(251, 55, 255, 0.7),
+    0 0 18px rgba(24, 178, 222, 0.7);
+  transform: scale(1.05);
+}
+
+/* ÖDƏNİŞ bölməsi */
+/* ÖDƏNİŞ bölməsi */
+.payments-section {
+  background: #211f36;
+  padding: 100px 0;
+  text-align: center;
+  color: #fff;
+}
+
+.payments-section h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.payments-section p {
+  font-size: 18px;
+  color: #d0d0d0;
+  margin-bottom: 60px;
+}
+
+/* Карточки контейнер */
+.payments-cards {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* Карточка */
+.payment-card {
+  background: #211f36;
+  border-radius: 14px;
+  width: 240px;
+  height: 130px;
+  border: 2px solid transparent;
+  background: linear-gradient(#211f36, #211f36) padding-box,
+    linear-gradient(135deg, #18b2de, #ae10f2) border-box;
+  box-shadow: 0 0 10px rgba(24, 178, 222, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 35px;
+  color: #fff;
+  text-decoration: none;  
+  transition: all 0.3s ease;
+}
+
+.payment-card img {
+  height: 45px;
+}
+
+.payment-card span {
+  font-size: 24px;
+  font-weight: 300;
+}
+
+/* Hover эффект */
+.payment-card:hover {
+  box-shadow: 0 0 25px rgba(24, 178, 222, 0.6), 0 0 35px rgba(174, 16, 242, 0.6);
+  transform: translateY(-4px);
+}
+
+/* Актив при нажатии */
+.payment-card:active {
+  box-shadow: 0 0 35px rgba(24, 178, 222, 0.8), 0 0 50px rgba(174, 16, 242, 0.8);
+  transform: translateY(0);
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact-section {
+  background: #211f36;
+  color: #fff;
+  text-align: center;
+  padding: 120px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Контейнер формы */
+.contact-box {
+  max-width: 520px;
+  margin: 0 auto 60px;
+  padding: 50px 40px;
+  border-radius: 20px;
+  background: #211f36;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  background-image: linear-gradient(#211f36, #211f36),
+    linear-gradient(135deg, #fb37ff, #18b2de);
+  background-origin: border-box;
+  box-shadow: 0 0 25px rgba(24, 178, 222, 0.15);
+}
+
+/* Заголовок */
+.contact-title {
+  font-size: 22px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+/* Поля формы */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: #1a182b;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  padding: 12px 15px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #18b2de;
+  box-shadow: 0 0 8px rgba(24, 178, 222, 0.4);
+}
+
+/* Кнопка отправки */
+.btn-stroke {
+  background: transparent;
+  border: 1.5px solid #fff;
+  color: #fff;
+  border-radius: 30px;
+  padding: 10px 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-stroke:hover {
+  border: none;
+  background: linear-gradient(135deg, #18b2de, #ae10f2);
+  box-shadow: 0 0 25px rgba(24, 178, 222, 0.4);
+}
+
+.btn-stroke:active {
+  background: #211f36;
+  border: 1.5px solid #18b2de;
+  box-shadow: 0 0 20px rgba(24, 178, 222, 0.8);
+}
+
+/* Текст после отправки */
+.form-status.ok {
+  margin-top: 15px;
+  color: #18b2de;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Кнопка WhatsApp */
+.btn-whatsapp {
+  display: inline-block;
+  margin-top: 50px;
+  padding: 12px 40px;
+  border-radius: 30px;
+  border: 1.5px solid #fff;
+  color: #fff;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+  border: none;
+  background: linear-gradient(135deg, #18b2de, #ae10f2);
+  box-shadow: 0 0 25px rgba(24, 178, 222, 0.4);
+}
+
+/* =========================
+   FOOTER SECTION
+========================= */
+.footer {
+  background: #ffffff;
+  color: #211f36;
+  padding: 50px 10%;
+  border-top: 1px solid rgba(33, 31, 54, 0.2);
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Левая часть */
+.footer-left {
+  flex: 1;
+  min-width: 260px;
+  text-align: center;
+}
+
+.footer-logo {
+  width: 140px;
+  margin-bottom: 5px;
+}
+
+.footer-subtext {
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.footer-socials img {
+  width: 22px;
+  height: 22px;
+  transition: all 0.3s ease;
+}
+
+.footer-socials img:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 5px #18b2de);
+}
+
+/* Правая часть */
+.footer-right {
+  flex: 2;
+  min-width: 280px;
+  text-align: left;
+  border-left: 2px solid rgba(33, 31, 54, 0.2);
+  padding-left: 40px;
+}
+
+.footer-right h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #211f36;
+  margin-bottom: 10px;
+}
+
+.footer-right p {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.footer-phones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.footer-phones a {
+  text-decoration: none;
+  color: #211f36;
+  border: 1.5px solid #211f36;
+  padding: 6px 18px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.footer-phones a:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, #18b2de, #ae10f2);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(24, 178, 222, 0.4);
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  font-size: 14px;
+  border-top: 1px solid rgba(33, 31, 54, 0.2);
+  padding-top: 15px;
+}
+
+html {
+   scroll-behavior: smooth;
+}
+
+.site-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  z-index: 1000;
+}
+
+html {
+  scroll-behavior: smooth;
+}
